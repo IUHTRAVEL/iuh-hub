@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IUH Hub — by IUH Studio</title>
+<meta name="theme-color" content="#0b0b0f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="lockScreen" class="lock">
+  <div class="lock-card">
+    <div class="logo">IUH</div>
+    <h1>IUH Hub</h1>
+    <p class="sub">by IUH Studio — saari apps aik jagah, lock ke andar</p>
+    <p id="lockMsg" class="msg"></p>
+    <input id="pw1" type="password" placeholder="Password" autocomplete="current-password">
+    <input id="pw2" type="password" placeholder="Password dobara likhein" autocomplete="new-password" class="hidden">
+    <button id="lockBtn" class="gold-btn">Unlock Karo</button>
+    <p class="note">Password bhool gaye to reset nahi hoga — yaad rakhein.</p>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <div class="brand"><span class="logo-sm">IUH</span><div><strong>IUH Hub</strong><small>by IUH Studio</small></div></div>
+    <div class="head-btns">
+      <button id="installBtn" class="install hidden">Install App</button>
+      <button id="lockNow" class="ghost">🔒 Lock</button>
+    </div>
+  </header>
+  <div class="search-wrap"><input id="search" type="search" placeholder="App search karo..."></div>
+  <p id="count" class="count"></p>
+  <main id="cats"></main>
+  <footer>IUH Hub — by IUH Studio</footer>
+</div>
+
+<div id="viewer" class="viewer hidden">
+  <div class="viewer-bar"><button id="viewerClose">← Wapas</button><strong id="viewerTitle"></strong><a id="viewerOpen" target="_blank" rel="noopener">Nayi Tab ↗</a></div>
+  <iframe id="viewerFrame" title="app"></iframe>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
