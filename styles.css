@@ -35,3 +35,30 @@ footer{text-align:center;color:#8a8471;font-size:12px;padding:14px}
 .viewer-bar button,.viewer-bar a{background:#f6d365;color:#111;border:0;border-radius:8px;padding:7px 10px;font-weight:700;font-size:12px;text-decoration:none;cursor:pointer}
 .viewer iframe{flex:1;border:0;width:100%}
 @media(min-width:641px){.grid{grid-template-columns:repeat(6,1fr)}body{font-size:15px}}
+@media(max-width:640px){
+body{font-size:13px;line-height:1.4}
+.lock{padding:12px}
+.lock-card{max-width:300px;padding:16px 14px;border-radius:14px}
+.logo{width:50px;height:50px;font-size:18px;border-radius:13px;margin-bottom:8px}
+h1{font-size:20px}
+.sub{font-size:12px;margin-bottom:10px}
+input{padding:8px 10px;font-size:13px;border-radius:9px}
+.gold-btn{padding:9px;font-size:13px;border-radius:9px}
+.note{font-size:11px}
+header{padding:6px 10px}
+.logo-sm{width:28px;height:28px;font-size:11px;border-radius:8px}
+.brand strong{font-size:13px}
+.brand small{font-size:10px}
+.install,.ghost{padding:6px 8px;font-size:11px;border-radius:7px}
+.search-wrap{padding:8px 10px 0}
+.count{font-size:11px;margin:3px 0 6px}
+main{padding:0 10px 12px}
+.cat{margin:10px 0}
+.cat h2{font-size:12px;padding:5px 8px;margin-bottom:6px}
+.grid{gap:6px}
+.app-btn{padding:8px 2px;font-size:10.5px;border-radius:10px;gap:4px}
+.app-btn .ic{width:32px;height:32px;font-size:13px;border-radius:9px}
+footer{font-size:11px;padding:10px}
+.viewer-bar{padding:6px 8px}
+.viewer-bar button,.viewer-bar a{padding:6px 8px;font-size:11px}
+}
