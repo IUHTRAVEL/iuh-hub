@@ -1,0 +1,43 @@
+name: Extract hub mobile
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unwrap zip to root and commit
+        run: |
+          set -euo pipefail
+          rm -rf /tmp/extract
+          mkdir -p /tmp/extract
+          unzip -o iuh-hub-mobile.zip -d /tmp/extract
+          rm -rf /tmp/extract/__MACOSX
+          find /tmp/extract -name .DS_Store -delete
+          src=/tmp/extract
+          while [ ! -f "$src/index.html" ]; do
+            count=$(find "$src" -mindepth 1 -maxdepth 1 | wc -l)
+            if [ "$count" -ne 1 ]; then break; fi
+            only=$(find "$src" -mindepth 1 -maxdepth 1)
+            if [ ! -d "$only" ]; then break; fi
+            src="$only"
+          done
+          echo "Source: $src"
+          ls -la "$src"
+          test -f "$src/index.html"
+          grep -q "styles.css?v=2-mobile" "$src/index.html" || echo "WARNING: styles.css?v=2-mobile not found in index.html"
+          cp -a "$src"/. ./
+          rm -rf __MACOSX
+          rm -f iuh-hub-mobile.zip
+          rm -f .github/workflows/extract-hub-mobile.yml
+          rmdir .github/workflows 2>/dev/null || true
+          rmdir .github 2>/dev/null || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Update hub mobile: unwrap zip to root, remove workflow"
+          git push
